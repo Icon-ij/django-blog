@@ -1,0 +1,87 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+  <title>User Profile</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e6f2ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .profile-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #0077cc;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .profile-info {
+      text-align: left;
+      margin-top: 20px;
+      font-size: 1.05rem;
+    }
+
+    .profile-info p {
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .profile-info span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      background-color: #0077cc;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #005fa3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <h1>{{user.get_full_name}}</h1>
+
+    <div class="profile-info">
+      <p><span>First Name:</span> {{user.first_name}}</p>
+      <p><span>Last Name:</span> {{user.last_name}}</p>
+      <p><span>Username:</span> {{user.username}}</p>
+      <p><span>Email:</span> {{user.email}}</p>
+    </div>
+
+    <a href="{% url 'logout' %}" class="btn">Logout</a>
+  </div>
+
+{% endblock content %}

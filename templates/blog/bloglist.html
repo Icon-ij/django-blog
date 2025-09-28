@@ -1,0 +1,89 @@
+{% extends 'blog/base.html' %}
+
+
+{% block content %}
+  
+
+  
+  <title>Blog List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .blog-list {
+      max-width: 700px;
+      margin: 20px auto;
+    }
+
+    .blog-item {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .blog-item h2 {
+      margin-top: 0;
+      color: #0077cc;
+    }
+
+    .blog-item p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .created-at {
+      font-size: 0.9em;
+      color: #888;
+      margin-top: 10px;
+      display: block;
+    }
+
+   .create-btn {
+  position: fixed;       /* keeps it in place even when scrolling */
+  bottom: 20px;          /* distance from bottom */
+  left: 20px;            /* distance from left */
+  background: #0077cc;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 15px 40px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  z-index: 1000;         /* keeps it above other content */
+}
+
+.create-btn:hover {
+  background: #005fa3;
+  transform: scale(1.05);
+}
+  </style>
+</head>
+<body>
+  <h1>Nerdy Blog</h1>
+    <a href="{% url 'blogcreate' %}" class="create-btn">+ Create New Blog Post</a>
+    
+    {% for blog in blogs %}
+    
+  <div class="blog-list">
+    <div class="blog-item">
+    <a href="{% url 'blogdetail' blog.pk %}"><h2>{{blog.title}}</h2></a> 
+      <p>{{blog.content}}</p>
+      <span class="created-at">Created at: {{blog.created_at}}</span>
+    </div>
+  </div>
+  {% endfor %}
+
+{% endblock content %}
